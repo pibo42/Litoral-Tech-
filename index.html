@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Litoral Tech TI - Portal e Blog de Tecnologia da Informação com soluções corporativas e artigos sobre nuvem, segurança, LGPD, IA, ITSM e SEO." />
+  <meta name="keywords" content="Tecnologia da Informação, TI, Gestão de TI, Segurança da Informação, LGPD, Cloud Computing, Blog de Tecnologia, SEO" />
+  <meta name="author" content="Pedro Henrique Santana Rodrigues" />
+  <title>Litoral Tech TI | Site e Blog de Tecnologia da Informação</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --badge-bg: #dbeafe;
+      --badge-text: #1e40af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Navegação */
+    header {
+      background-color: var(--primary);
+      color: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: #60a5fa;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 4.5rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #cbd5e1;
+      margin-bottom: 2rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: #ffffff;
+      border: 1.5px solid #94a3b8;
+    }
+
+    .btn-outline:hover {
+      border-color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Seções Gerais */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.9rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    /* Cards de Serviços / Sobre */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 0.6rem;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Blog */
+    .blog-section {
+      background-color: #f1f5f9;
+      max-width: 100%;
+    }
+
+    .blog-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .article-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.78rem;
+    }
+
+    .article-card h3 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin-bottom: 0.85rem;
+      line-height: 1.3;
+    }
+
+    .article-card p {
+      color: var(--text);
+      margin-bottom: 0.85rem;
+      text-align: justify;
+    }
+
+    .article-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Contato */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .contact-list {
+      list-style: none;
+      margin-top: 1rem;
+    }
+
+    .contact-list li {
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .contact-list li:last-child {
+      border-bottom: none;
+    }
+
+    .contact-list strong {
+      color: var(--primary);
+      display: inline-block;
+      min-width: 110px;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+      color: var(--primary);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-group textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    #form-feedback {
+      margin-top: 0.8rem;
+      font-weight: 600;
+      color: #15803d;
+      display: none;
+    }
+
+    /* Rodapé */
+    footer {
+      background-color: var(--primary);
+      color: #94a3b8;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho e Navegação -->
+  <header>
+    <div class="nav-container">
+      <a href="#inicio" class="logo">Litoral<span>Tech</span> TI</a>
+      <nav aria-label="Navegação principal">
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">Sobre &amp; Soluções</a></li>
+          <li><a href="#blog">Blog de TI</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Seção Inicial -->
+  <main>
+    <section id="inicio" class="hero">
+      <div class="hero-content">
+        <h1>Tecnologia da Informação com Foco em Resultados e Conhecimento</h1>
+        <p>
+          Bem-vindo à <strong>Litoral Tech TI</strong> — um espaço dedicado à Gestão de Tecnologia da Informação,
+          infraestrutura corporativa, segurança digital e conteúdos práticos para profissionais e empresas.
+        </p>
+        <div class="hero-buttons">
+          <a href="#blog" class="btn btn-primary">Acessar o Blog (5 Artigos)</a>
+          <a href="#contato" class="btn btn-outline">Falar com a Equipe</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sobre e Soluções -->
+    <section id="sobre">
+      <div class="section-header">
+        <h2>Sobre o Portal e Áreas de Atuação</h2>
+        <p>
+          Projeto desenvolvido na disciplina de Laboratório de Tecnologia da Informação, reunindo visão prática de gestão,
+          infraestrutura e boas práticas digitais em uma navegação simples e direta.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Infraestrutura e Redes</h3>
+          <p>
+            Planejamento de redes corporativas estruturadas, gerenciamento de ativos, continuidade de operações e suporte
+            técnico focado em reduzir paradas e aumentar a produtividade.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Segurança e Governança</h3>
+          <p>
+            Implementação de boas práticas de proteção de dados, adequação à LGPD, controle de acessos e cultura de ética
+            digital para proteger informações críticas de negócios e usuários.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Automação e Presença Web</h3>
+          <p>
+            Desenvolvimento de soluções digitais, automação de rotinas administrativas e otimização de sites (SEO) para
+            garantir desempenho, visibilidade e acesso descomplicado à informação.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog Agregado (5 Artigos) -->
+    <section id="blog" class="blog-section">
+      <div class="blog-inner">
+        <div class="section-header">
+          <h2>Blog Litoral Tech — Artigos sobre TI</h2>
+          <p>Conteúdos objetivos e atualizados sobre tendências, infraestrutura, segurança e gestão em Tecnologia da Informação.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filtrar artigos por categoria">
+          <button class="filter-btn active" onclick="filtrarArtigos('todos', this)">Todos (5)</button>
+          <button class="filter-btn" onclick="filtrarArtigos('infra', this)">Infraestrutura &amp; Nuvem</button>
+          <button class="filter-btn" onclick="filtrarArtigos('seguranca', this)">Segurança &amp; LGPD</button>
+          <button class="filter-btn" onclick="filtrarArtigos('gestao', this)">Gestão &amp; IA</button>
+          <button class="filter-btn" onclick="filtrarArtigos('web', this)">Web &amp; SEO</button>
+        </div>
+
+        <div class="blog-grid">
+          <!-- Artigo 1 -->
+          <article class="article-card" data-categoria="infra">
+            <div class="article-meta">
+              <span class="badge">Infraestrutura &amp; Nuvem</span>
+              <span>Publicado em 20/11/2026</span>
+              <span>• Leitura: 2 min</span>
+            </div>
+            <h3>1. Computação em Nuvem: como a migração reduz custos e amplia a escalabilidade</h3>
+            <p>
+              A computação em nuvem transformou a maneira como empresas contratam e consomem recursos tecnológicos. Em vez de
+              investir grandes valores na compra e manutenção de servidores físicos locais, as organizações passaram a utilizar
+              modelos como IaaS, PaaS e SaaS sob demanda, pagando apenas pela capacidade realmente utilizada.
+            </p>
+            <p>
+              Além da redução de gastos com energia elétrica, refrigeração e troca constante de hardware, a nuvem oferece alta
+              disponibilidade e facilidade de acesso remoto. Isso permite que equipes de TI escalem sistemas rapidamente em
+              períodos de pico e concentrem seus esforços na inovação do negócio, e não apenas na manutenção física de máquinas.
+            </p>
+          </article>
+
+          <!-- Artigo 2 -->
+          <article class="article-card" data-categoria="seguranca">
+            <div class="article-meta">
+              <span class="badge">Segurança &amp; LGPD</span>
+              <span>Publicado em 22/11/2026</span>
+              <span>• Leitura: 2 min</span>
+            </div>
+            <h3>2. Segurança da Informação e LGPD: quatro cuidados essenciais no ambiente corporativo</h3>
+            <p>
+              Com o aumento de ataques cibernéticos e a vigência da Lei Geral de Proteção de Dados (LGPD), proteger informações
+              de clientes e colaboradores deixou de ser opcional. A maioria dos incidentes não ocorre por falhas sofisticadas de
+              sistema, mas por descuidos humanos, como senhas fracas ou cliques em links maliciosos de phishing.
+            </p>
+            <p>
+              Para elevar o nível de proteção, quatro medidas simples fazem diferença imediata: ativar a autenticação em dois
+              fatores (MFA) em todas as contas, aplicar o princípio do menor privilégio no acesso a arquivos, manter sistemas
+              atualizados e adotar rotinas regulares de backup. Segurança eficaz combina tecnologia com conscientização contínua.
+            </p>
+          </article>
+
+          <!-- Artigo 3 -->
+          <article class="article-card" data-categoria="gestao">
+            <div class="article-meta">
+              <span class="badge">Gestão &amp; IA</span>
+              <span>Publicado em 24/11/2026</span>
+              <span>• Leitura: 2 min</span>
+            </div>
+            <h3>3. Inteligência Artificial e Automação na rotina de Tecnologia da Informação</h3>
+            <p>
+              A integração da Inteligência Artificial com scripts de automação está redefinindo o dia a dia dos departamentos de
+              TI. Tarefas repetitivas — como triagem inicial de chamados, monitoramento de logs, inventário de equipamentos e
+              geração de relatórios operacionais — já podem ser executadas de forma automatizada com menor margem de erro.
+            </p>
+            <p>
+              Na prática, o papel do profissional de TI evolui de executor manual para estrategista e supervisor de processos.
+              Ao automatizar atividades operacionais de baixo valor, a equipe ganha tempo para planejar melhorias estruturais,
+              analisar indicadores de desempenho e entregar soluções mais rápidas para os demais setores da empresa.
+            </p>
+          </article>
+
+          <!-- Artigo 4 -->
+          <article class="article-card" data-categoria="gestao">
+            <div class="article-meta">
+              <span class="badge">Gestão &amp; IA</span>
+              <span>Publicado em 25/11/2026</span>
+              <span>• Leitura: 2 min</span>
+            </div>
+            <h3>4. Por que o Gerenciamento de Serviços de TI (ITSM) evita prejuízos operacionais</h3>
+            <p>
+              Muitas empresas ainda enxergam o setor de TI apenas como uma equipe acionada quando algo para de funcionar. Essa
+              postura reativa gera filas de atendimento, retrabalho e paradas inesperadas que afetam diretamente o faturamento e
+              a experiência do cliente final.
+            </p>
+            <p>
+              A adoção de práticas de Gerenciamento de Serviços de TI (ITSM), como definição de acordos de nível de serviço
+              (SLA), base de conhecimento documentada e monitoramento preventivo de ativos, permite antecipar falhas antes que
+              causem indisponibilidade. Assim, a TI passa a atuar de forma previsível, organizada e alinhada às metas da empresa.
+            </p>
+          </article>
+
+          <!-- Artigo 5 -->
+          <article class="article-card" data-categoria="web">
+            <div class="article-meta">
+              <span class="badge">Web &amp; SEO</span>
+              <span>Publicado em 26/11/2026</span>
+              <span>• Leitura: 2 min</span>
+            </div>
+            <h3>5. SEO na prática: fundamentos técnicos para melhorar o alcance de sites e blogs</h3>
+            <p>
+              Criar um site ou blog bem estruturado é apenas o primeiro passo; para que o conteúdo seja encontrado pelo público,
+              é fundamental aplicar técnicas de SEO (Search Engine Optimization). Os mecanismos de busca avaliam tanto a
+              qualidade do texto quanto fatores técnicos da página para definir o posicionamento nos resultados orgânicos.
+            </p>
+            <p>
+              Entre os pilares mais importantes estão o uso correto de títulos hierárquicos (H1, H2, H3), descrições claras nas
+              meta tags, layout responsivo adaptado para celulares, URLs amigáveis e boa velocidade de carregamento. Aliar
+              código limpo a conteúdo útil garante tráfego qualificado sem depender exclusivamente de anúncios pagos.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato">
+      <div class="section-header">
+        <h2>Informações de Contato</h2>
+        <p>Entre em contato para dúvidas técnicas, sugestões de pautas para o blog ou projetos de Gestão de TI.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="card">
+          <h3>Canais Diretos</h3>
+          <ul class="contact-list">
+            <li><strong>Responsável:</strong> Pedro Henrique Santana Rodrigues</li>
+            <li><strong>Curso / Área:</strong> Gestão da Tecnologia da Informação (TI)</li>
+            <li><strong>E-mail:</strong> sant_psr@outlook.com</li>
+            <li><strong>Telefone / WhatsApp:</strong> (13) 99705-6368</li>
+            <li><strong>Localização:</strong> Santos - SP, Brasil</li>
+            <li><strong>Atendimento:</strong> Segunda a Sexta, das 08h às 18h</li>
+            <li><strong>Redes:</strong> LinkedIn / GitHub (@PedroHenrique)</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Envie uma Mensagem</h3>
+          <form id="contact-form" onsubmit="enviarFormulario(event)">
+            <div class="form-group">
+              <label for="nome">Nome Completo</label>
+              <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required />
+            </div>
+            <div class="form-group">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required />
+            </div>
+            <div class="form-group">
+              <label for="mensagem">Mensagem</label>
+              <textarea id="mensagem" name="mensagem" placeholder="Escreva sua dúvida ou sugestão..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Mensagem</button>
+            <p id="form-feedback">Mensagem registrada com sucesso! Em breve retornaremos o contato.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer>
+    <p><strong>Litoral Tech TI</strong> — Site e Blog de Tecnologia da Informação</p>
+    <p>Desenvolvido por Pedro Henrique Santana Rodrigues | Santos - SP | 2026</p>
+  </footer>
+
+  <script>
+    function filtrarArtigos(categoria, botao) {
+      const botoes = document.querySelectorAll('.filter-btn');
+      botoes.forEach(b => b.classList.remove('active'));
+      botao.classList.add('active');
+
+      const artigos = document.querySelectorAll('.article-card');
+      artigos.forEach(artigo => {
+        if (categoria === 'todos' || artigo.dataset.categoria === categoria) {
+          artigo.style.display = 'block';
+        } else {
+          artigo.style.display = 'none';
+        }
+      });
+    }
+
+    function enviarFormulario(event) {
+      event.preventDefault();
+      const feedback = document.getElementById('form-feedback');
+      feedback.style.display = 'block';
+      document.getElementById('contact-form').reset();
+    }
+  </script>
+</body>
+</html>
